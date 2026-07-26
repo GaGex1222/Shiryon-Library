@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Book, getCategoryForBookshelf } from "@/lib/bookStore";
-import { ArrowRight } from "lucide-react";
+import { downloadTextFile, formatShelfExport } from "@/lib/exportBooks";
+import { ArrowRight, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useElementWidth } from "@/hooks/useElementWidth";
 
@@ -32,6 +33,10 @@ export function ShelfView({ shelfNumber, books, onBack, onSelectBook, onSelectSh
 
   const filteredBooks = activeShelf ? books.filter((b) => b.shelf_level === activeShelf) : [];
   const category = getCategoryForBookshelf(shelfNumber);
+
+  const handleExportShelf = () => {
+    downloadTextFile(`ארון-${shelfNumber}.txt`, formatShelfExport(shelfNumber, books));
+  };
 
   // Compute total height so the back/side panels always match the content
   const booksPerRowForHeight = Math.max(
@@ -67,12 +72,22 @@ export function ShelfView({ shelfNumber, books, onBack, onSelectBook, onSelectSh
         >
           <ArrowRight className="h-5 w-5" />
         </Button>
-        <h2 className="min-w-0 text-xl font-semibold text-foreground sm:text-2xl">
+        <h2 className="min-w-0 flex-1 text-xl font-semibold text-foreground sm:text-2xl">
           {category && (
             <span className="block text-xs font-normal text-primary">{category.name}</span>
           )}
           ארון {shelfNumber}
         </h2>
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          onClick={handleExportShelf}
+          className="shrink-0 gap-1.5"
+        >
+          <Download className="h-3.5 w-3.5" />
+          <span className="hidden sm:inline">ייצוא ארון</span>
+        </Button>
       </div>
 
       <div className="perspective-room -mx-1 mb-6 flex touch-auto justify-center overflow-x-auto overflow-y-visible overscroll-x-contain px-1 sm:mb-8 md:mx-0 md:overflow-x-visible md:overscroll-x-auto md:px-0">

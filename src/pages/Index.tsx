@@ -5,6 +5,7 @@ import { ShelfView } from "@/components/ShelfView";
 import { BookModal } from "@/components/BookModal";
 import { PlacementForm } from "@/components/PlacementForm";
 import { WithdrawalForm } from "@/components/WithdrawalForm";
+import { ExportSection } from "@/components/ExportSection";
 import { SearchBar } from "@/components/SearchBar";
 import { Loader2 } from "lucide-react";
 import {
@@ -175,6 +176,7 @@ const Index = () => {
         <div className="mx-auto mt-8 max-w-4xl space-y-6 pb-8 sm:mt-10 sm:pb-20">
           <PlacementForm onAdd={handleAddBook} />
           <WithdrawalForm onWithdrawalSaved={fetchAllBooks} />
+          <ExportSection books={books} />
         </div>
       </main>
 
