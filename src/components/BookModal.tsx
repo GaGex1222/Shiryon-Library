@@ -69,6 +69,7 @@ export function BookModal({ book, open, onClose, onSaveBook, onDeleteBook }: Boo
                 size="icon"
                 variant="outline"
                 className="h-11 w-11 touch-manipulation border-border sm:h-8 sm:w-8"
+                aria-label="הפחתת עותק"
                 onClick={() => setQuantityInput(String(Math.max(0, safeQuantity - 1)))}
                 disabled={safeQuantity <= 0}
               >
@@ -76,6 +77,7 @@ export function BookModal({ book, open, onClose, onSaveBook, onDeleteBook }: Boo
               </Button>
               <Input
                 type="number"
+                aria-label="עותקים במלאי"
                 min={0}
                 inputMode="numeric"
                 className="w-20 text-center text-lg font-bold text-primary"
@@ -86,6 +88,7 @@ export function BookModal({ book, open, onClose, onSaveBook, onDeleteBook }: Boo
                 size="icon"
                 variant="outline"
                 className="h-11 w-11 touch-manipulation border-border sm:h-8 sm:w-8"
+                aria-label="הוספת עותק"
                 onClick={() => setQuantityInput(String(safeQuantity + 1))}
               >
                 <Plus className="h-4 w-4" />

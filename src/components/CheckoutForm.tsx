@@ -110,6 +110,7 @@ export function CheckoutForm() {
                 )}
                 <Input
                   type="number"
+                  aria-label="כמות"
                   min={1}
                   value={entry.quantity}
                   onChange={e => updateEntry(entry.id, "quantity", Math.max(1, Number(e.target.value) || 1))}

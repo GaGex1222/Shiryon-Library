@@ -31,8 +31,9 @@ export function PlacementForm({ onAdd }: PlacementFormProps) {
       className="flex flex-col gap-3 rounded-xl border border-border bg-card p-3 sm:flex-row sm:flex-wrap sm:items-end sm:gap-3 sm:p-4"
     >
       <div className="min-w-0 w-full sm:min-w-[200px] sm:flex-1">
-        <label className="mb-1 block text-sm text-muted-foreground">שם הספר</label>
+        <label htmlFor="placement-title" className="mb-1 block text-sm text-muted-foreground">שם הספר</label>
         <Input
+          id="placement-title"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           placeholder="הזינו שם ספר…"
@@ -41,9 +42,9 @@ export function PlacementForm({ onAdd }: PlacementFormProps) {
       </div>
       <div className="grid w-full grid-cols-2 gap-3 sm:flex sm:w-auto sm:min-w-0 sm:max-w-none">
         <div className="min-w-0 w-full sm:w-40">
-          <label className="mb-1 block text-sm text-muted-foreground">ארון</label>
+          <label htmlFor="placement-bookshelf" className="mb-1 block text-sm text-muted-foreground">ארון</label>
           <Select value={bookshelf} onValueChange={setBookshelf}>
-            <SelectTrigger className="touch-manipulation bg-secondary border-border">
+            <SelectTrigger id="placement-bookshelf" aria-label="ארון" className="touch-manipulation bg-secondary border-border">
               <SelectValue placeholder="בחרו…" />
             </SelectTrigger>
             <SelectContent>
@@ -63,9 +64,9 @@ export function PlacementForm({ onAdd }: PlacementFormProps) {
           </Select>
         </div>
         <div className="min-w-0 w-full sm:w-40">
-          <label className="mb-1 block text-sm text-muted-foreground">מדף</label>
+          <label htmlFor="placement-shelf" className="mb-1 block text-sm text-muted-foreground">מדף</label>
           <Select value={shelf} onValueChange={setShelf}>
-            <SelectTrigger className="touch-manipulation bg-secondary border-border">
+            <SelectTrigger id="placement-shelf" aria-label="מדף" className="touch-manipulation bg-secondary border-border">
               <SelectValue placeholder="בחרו…" />
             </SelectTrigger>
             <SelectContent>
@@ -80,8 +81,9 @@ export function PlacementForm({ onAdd }: PlacementFormProps) {
       </div>
       <div className="flex w-full flex-wrap items-end gap-3 sm:w-auto">
         <div className="min-w-[5.5rem] flex-1 sm:flex-initial sm:w-28">
-          <label className="mb-1 block text-sm text-muted-foreground">כמות</label>
+          <label htmlFor="placement-qty" className="mb-1 block text-sm text-muted-foreground">כמות</label>
           <Input
+            id="placement-qty"
             type="number"
             min={1}
             value={quantity}

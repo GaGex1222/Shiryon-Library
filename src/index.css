@@ -42,7 +42,7 @@
     --wood-grain: 140 12% 14%;
     --shelf-shadow: 140 10% 4%;
     --gold: 145 80% 50%;
-    --gold-dim: 145 40% 32%;
+    --gold-dim: 145 40% 42%; /* 32% failed 4.5:1 on the dark page */
 
     --sidebar-background: 140 10% 7%;
     --sidebar-foreground: 140 20% 88%;
